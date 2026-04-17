@@ -11,13 +11,9 @@
 <body class="container mt-4">
 
     <h2>Cadastro de Usuários</h2>
-
-
     <form id="formUsuario" class="row g-3 mb-4">
 
         <input type="hidden" id="id">
-
-
 
         <div class="col-md-4">
 
@@ -30,59 +26,43 @@
 
         <div class="col-md-4">
 
-                    <label>Email</label>
+            <label>Email</label>
 
-                    <input type="email" id="email" class="form-control" required>
+            <input type="email" id="email" class="form-control" required>
+        </div>
 
-                </div>
 
-         
+        <div class="col-md-4">
 
-            <div class="col-md-4">
+            <label>Telefone</label>
+            <input type="text" id="telefone" class="form-control">
 
-                    <label>Telefone</label>
+        </div>
 
-                    <input type="text" id="telefone" class="form-control">
+        <div class="col-12">
 
-                </div>
+            <button class="btn btn-primary">Salvar</button>
 
-         
+            <button type="button" class="btn btn-secondary" onclick="limparFormulario()">Limpar</button>
 
-            <div class="col-12">
 
-                    <button class="btn btn-primary">Salvar</button>
-
-                    <button type="button" class="btn btn-secondary" onclick="limparFormulario()">Limpar</button>
-
-                </div>
+        </div>
 
     </form>
 
-     
-
     <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Nome</th>
+                <th>Email</th>
+                <th>Telefone</th>
+                <th width="180">Ações</th>
+            </tr>
+        </thead>
 
-            <thead class="table-dark">
-
-                    <tr>
-
-                            <th>Nome</th>
-
-                            <th>Email</th>
-
-                            <th>Telefone</th>
-
-                            <th width="180">Ações</th>
-
-                        </tr>
-
-                </thead>
-
-            <tbody id="listaUsuarios"></tbody>
+        <tbody id="listaUsuarios"></tbody>
 
     </table>
-
-     
 
     <script>
 
@@ -93,17 +73,11 @@
         // LISTAR
 
         function carregarUsuarios() {
-
             fetch(api)
-
                 .then(res => res.json())
-
                 .then(data => {
-
                     listaUsuarios.innerHTML = '';
-
                     data.forEach(u => {
-
                         listaUsuarios.innerHTML += `
 
  <tr>
@@ -113,9 +87,7 @@
  <td>
 
  <button class="btn btn-warning btn-sm" onclick="editar(${u.id}, '${u.nome}', '${u.email}', '${u.telefone || ''}')">Editar</button>
-
  <button class="btn btn-danger btn-sm" onclick="excluir(${u.id})">Excluir</button>
-
 </td>
 
  </tr>`;
@@ -125,8 +97,6 @@
                 });
 
         }
-
-
 
         // SALVAR / ATUALIZAR
 
@@ -147,12 +117,9 @@
 
             };
 
-
             const metodo = id ? 'PUT' : 'POST';
 
             const url = id ? `${api}/${id}` : api;
-
-
 
             fetch(url, {
 
@@ -188,15 +155,10 @@
         }
 
         // EXCLUIR
-
         function excluir(id) {
-
             fetch(`${api}/${id}`, { method: 'DELETE' })
-
                 .then(() => carregarUsuarios());
-
         }
-
 
         // LIMPAR FORMULÁRIO
 
